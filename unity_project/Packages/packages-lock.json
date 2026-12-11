@@ -1,11 +1,48 @@
 {
   "dependencies": {
+<<<<<<< HEAD
+    "com.unity.2d.sprite": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {}
+    },
+    "com.unity.2d.tilemap": {
+      "version": "1.0.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.tilemap": "1.0.0",
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.unity.ai.navigation": {
+      "version": "2.0.15",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.ai": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.analytics": {
+      "version": "3.8.2",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.unity.services.analytics": "1.0.4"
+      },
+      "url": "https://packages.unity.com"
+    },
+=======
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 2,
       "source": "builtin",
       "dependencies": {}
     },
+>>>>>>> master
     "com.unity.collab-proxy": {
       "version": "2.13.6",
       "depth": 0,
@@ -13,6 +50,8 @@
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+<<<<<<< HEAD
+=======
     "com.unity.collections": {
       "version": "6.6.0",
       "depth": 2,
@@ -24,12 +63,17 @@
         "com.unity.test-framework.performance": "3.2.0"
       }
     },
+>>>>>>> master
     "com.unity.ext.nunit": {
       "version": "2.1.0",
       "depth": 1,
       "source": "builtin",
       "dependencies": {}
     },
+<<<<<<< HEAD
+    "com.unity.ide.rider": {
+      "version": "3.0.38",
+=======
     "com.unity.graph-authoring": {
       "version": "1.0.0",
       "depth": 2,
@@ -38,6 +82,7 @@
     },
     "com.unity.ide.rider": {
       "version": "3.0.40",
+>>>>>>> master
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -46,7 +91,11 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.ide.visualstudio": {
+<<<<<<< HEAD
+      "version": "2.0.26",
+=======
       "version": "2.0.28",
+>>>>>>> master
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -54,6 +103,18 @@
       },
       "url": "https://packages.unity.com"
     },
+<<<<<<< HEAD
+    "com.unity.multiplayer.center": {
+      "version": "2.0.1",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.uielements": "1.0.0"
+      }
+    },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+=======
     "com.unity.inputsystem": {
       "version": "1.20.0",
       "depth": 0,
@@ -72,11 +133,52 @@
     },
     "com.unity.profiling.core": {
       "version": "1.0.3",
+>>>>>>> master
       "depth": 2,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
     },
+<<<<<<< HEAD
+    "com.unity.purchasing": {
+      "version": "4.15.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.unity.services.core": "1.12.5",
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.unity.modules.jsonserialize": "1.0.0",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.services.analytics": {
+      "version": "6.3.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0",
+        "com.unity.services.core": "1.16.0",
+        "com.unity.modules.jsonserialize": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.services.core": {
+      "version": "1.18.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.androidjni": "1.0.0",
+        "com.unity.nuget.newtonsoft-json": "3.2.2",
+        "com.unity.modules.unitywebrequest": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.test-framework": {
+      "version": "1.8.0",
+      "depth": 0,
+=======
     "com.unity.render-pipelines.core": {
       "version": "17.6.0",
       "depth": 1,
@@ -126,6 +228,7 @@
     "com.unity.test-framework": {
       "version": "1.8.0",
       "depth": 1,
+>>>>>>> master
       "source": "builtin",
       "dependencies": {
         "com.unity.ext.nunit": "2.1.0",
@@ -133,6 +236,17 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
+<<<<<<< HEAD
+    "com.unity.timeline": {
+      "version": "6.6.0",
+      "depth": 0,
+      "source": "builtin",
+      "dependencies": {
+        "com.unity.modules.director": "1.0.0",
+        "com.unity.modules.animation": "1.0.0",
+        "com.unity.modules.audio": "1.0.0",
+        "com.unity.modules.particlesystem": "1.0.0"
+=======
     "com.unity.test-framework.performance": {
       "version": "6.6.0",
       "depth": 3,
@@ -140,6 +254,7 @@
       "dependencies": {
         "com.unity.test-framework": "1.1.33",
         "com.unity.modules.jsonserialize": "1.0.0"
+>>>>>>> master
       }
     },
     "com.unity.ugui": {
@@ -154,6 +269,18 @@
         "com.unity.modules.physics": "1.0.0"
       }
     },
+<<<<<<< HEAD
+    "com.unity.xr.legacyinputhelpers": {
+      "version": "3.0.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.xr": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
+=======
+>>>>>>> master
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

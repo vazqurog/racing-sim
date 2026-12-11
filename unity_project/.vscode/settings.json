@@ -67,6 +67,10 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
+<<<<<<< HEAD
+    "dotnet.defaultSolution": "unity_project.slnx"
+=======
     "dotnet.defaultSolution": "unity_project.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
+>>>>>>> master
 }
