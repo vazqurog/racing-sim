@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Assertions.Must;
 
 public class CarController : MonoBehaviour
 {
@@ -10,21 +12,22 @@ public class CarController : MonoBehaviour
         Rear
     }
     // Serlalizable allows the following variables to become accessible for editing and viewing in the unity editor. 
-    [Serializable]
-    public struct Wheel
+    
+    [Serializable] public struct Wheel
     {
         public GameObject wheelModel;
         public WheelCollider wheelCollider;
         public Axel axel;
+        public bool isRightSide;
     }
 
-    public float maxAcceleration = 30.0f;
+    public float maxAcceleration = 500.0f;
     public float brakeAcceleration = 50.0f;
 
-    public float turnSensitivity = 1.0f;
+    public float turnSensitivity = 2.5f;
     public float maxSteerAngle = 30.0f;
 
-    public Vector3 _centerOfMass; //new Vector3(0.0f,-.25f,0.0f);
+    public Vector3 _centerOfMass; 
 
     public List<Wheel> wheels;
 
@@ -116,14 +119,19 @@ public class CarController : MonoBehaviour
         foreach(var wheel in wheels)
         {
             Quaternion rot;
-            Quaternion rotationOffset = new Quaternion(0f,90f,0f,0f);
             Vector3 pos;
             wheel.wheelCollider.GetWorldPose(out pos, out rot);
             wheel.wheelModel.transform.position = pos;
             // 90 makes the left side correct, -90 makes the right side correct
             // fix model in blender ?
-            wheel.wheelModel.transform.rotation = rot * Quaternion.Euler(0f, -90f, 0f);
+            
+            Quaternion offset = wheel.isRightSide
+            ? Quaternion.Euler(0f,-90f,0f)
+            : Quaternion.Euler(0f,90f,0f);
 
+            wheel.wheelModel.transform.position = pos;
+            wheel.wheelModel.transform.rotation = rot * offset;
+            
         }
     }
 }

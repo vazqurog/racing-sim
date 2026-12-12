@@ -6,20 +6,20 @@ public class LapTimer : MonoBehaviour
     public float CurrentLapTime { get; private set; }
     public float BestLapTime { get; private set; }
     public float TotalRaceTime { get; private set; }
-    public int CurrentLap { get; private set; } = 1;
+    public int CurrentLap { get; private set; } = 0;
 
-    private bool raceStarted = false;
+    public bool RaceStarted {get; private set;}
 
 
     
-void Update()
-{
-    if (!raceStarted)
-        return;
+    void Update()
+    {
+        if (!RaceStarted)
+            return;
 
-    CurrentLapTime += Time.deltaTime;
-    TotalRaceTime += Time.deltaTime;
-}
+        CurrentLapTime += Time.deltaTime;
+        TotalRaceTime += Time.deltaTime;
+    }
 
 
     public void StartRace()
@@ -27,13 +27,14 @@ void Update()
         CurrentLapTime = 0f;
         BestLapTime = 0f;
         TotalRaceTime = 0f;
-        CurrentLap = 1;
-        raceStarted = true;
+        CurrentLap = 0;
+        RaceStarted = true;
     }
+
 
     public void CompleteLap()
     {
-        if (!raceStarted)
+        if (!RaceStarted)
             return;
 
         if (CurrentLapTime > 0f &&
@@ -48,6 +49,6 @@ void Update()
 
     public void StopRace()
     {
-        raceStarted = false;
+        RaceStarted = false;
     }
 }

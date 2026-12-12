@@ -4,7 +4,7 @@ public class CameraFollow: MonoBehaviour
 {   
 
     // tweak this in the editor
-    public float moveSmoothness;
+    [SerializeField] public float moveSmoothness;
     public float rotSmoothness;
 
     public Vector3 moveOffset;
