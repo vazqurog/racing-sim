@@ -1,54 +1,76 @@
 using UnityEngine;
 
-public class CameraFollow: MonoBehaviour
-{   
+public class CameraFollow : MonoBehaviour
+{
+    public float moveSmoothness = 8f;
+    public float rotSmoothness = 8f;
 
-    // tweak this in the editor
-    public float moveSmoothness;
-    public float rotSmoothness;
+    public Vector3 moveOffset = new Vector3(0f, 2f, -5f);
+    public Vector3 rotOffset = new Vector3(0f, 1f, 0f);
 
-    public Vector3 moveOffset;
-    public Vector3 rotOffset;
+    public float maxLagDistance = 2f;
 
     public Transform carTarget;
 
-    // FixedUpdate runs every 0.02 seconds and scans for physic changes. 
+    bool hasSnapped = false;
+
+    // FixedUpdate runs every 0.02 seconds and scans for physic changes.
     void FixedUpdate()
     {
+        if (carTarget == null)
+            return;
+
+        // jump straight to the car on the first frame instead of flying across the map
+        if (!hasSnapped)
+        {
+            SnapToCar();
+            hasSnapped = true;
+            return;
+        }
+
         FollowCar();
     }
 
+    public void SnapToCar()
+    {
+        if (carTarget == null)
+            return;
 
-    // FollowCar() calls on HandleMovement() & MovementRoation() to update the cameras position & rotation
+        transform.position = carTarget.TransformPoint(moveOffset);
+        transform.rotation = GetTargetRotation();
+    }
+
+    // FollowCar() calls on HandleMovement() & HandleRotation() to update the cameras position & rotation
     void FollowCar()
     {
         HandleMovement();
         HandleRotation();
     }
 
-    // HandleMovement() Updates the cameras position as the car moves
+    // HandleMovement() updates the cameras position as the car moves, without falling too far behind
     void HandleMovement()
     {
-        Vector3 targetPos = new Vector3();
+        Vector3 targetPos = carTarget.TransformPoint(moveOffset);
+        Vector3 newPos = Vector3.Lerp(transform.position, targetPos, moveSmoothness * Time.deltaTime);
 
-        // make sure that the car model is set ot the Car Target option in the unity editor
-        targetPos = carTarget.TransformPoint(moveOffset);
+        Vector3 lag = newPos - targetPos;
+        if (lag.magnitude > maxLagDistance)
+        {
+            newPos = targetPos + lag.normalized * maxLagDistance;
+        }
 
-        transform.position = Vector3.Lerp(transform.position, targetPos, moveSmoothness * Time.deltaTime);
+        transform.position = newPos;
     }
 
-    // HandleRotation() updates the cameras rotaiton based of the position of the car
-    // Quaternion are used here to capture all the available axis that we want to modify
+    // HandleRotation() updates the cameras rotation based on the position of the car
     void HandleRotation()
     {
-        var direction = carTarget.position - transform.position;
-        var rotation = new Quaternion();
-
-        rotation = Quaternion.LookRotation(direction + rotOffset, Vector3.up);
-
-        transform.rotation = Quaternion.Lerp(transform.rotation, rotation, rotSmoothness * Time.deltaTime);
-
-
+        transform.rotation = Quaternion.Lerp(transform.rotation, GetTargetRotation(), rotSmoothness * Time.deltaTime);
     }
 
+    Quaternion GetTargetRotation()
+    {
+        Vector3 direction = carTarget.position - transform.position;
+        return Quaternion.LookRotation(direction + rotOffset, Vector3.up);
+    }
 }
