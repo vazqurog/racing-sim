@@ -8,7 +8,7 @@ public class CameraFollow : MonoBehaviour
     public Vector3 moveOffset = new Vector3(0f, 2f, -5f);
     public Vector3 rotOffset = new Vector3(0f, 1f, 0f);
 
-    public float maxLagDistance = 1.5f;
+    public float maxLagDistance = 2f;
 
     public Transform carTarget;
 
